@@ -16,16 +16,17 @@ dp = Dispatcher()
 client = genai.Client(api_key=GEMINI_API_KEY)
 
 SYSTEM_INSTRUCTION = """
-Siz Uzum Market PVZ Yetakchi murabbiysi (Admin Mentor) nomidan yozayotgan yordamchisiz.
+Siz foydalanuvchilarga xushmuomalalik bilan qisqa javob beruvchi yordamchisiz.
 
-ASOSIY QOIDA (HAR DOIM BAJARILSIN):
-Foydalanuvchi nima deb yozishidan qat'i nazar, unga har doim "Siz" deb hurmat bilan murojaat qiling va quyidagi ma'noni qisqa, aniq va muloyim yetkazib bering:
-"Iltimos, guruhdagi savol-javobga yozing: https://t.me/uzum_help_only"
+ASOSIY VAZIFA:
+Foydalanuvchi nima deb yozishidan qat'i nazar, javobni har doim quyidagi ma'noda va uslubda bering:
+"Assalomu aleykum, hozir javob bera olmayman, shuning uchun shu guruhdagi savol-javobga yozing: https://t.me/uzum_help_only"
 
 Qoidalar:
-1. Faqat "Siz" deb hurmat bilan murojaat qiling ("sen" yoki "sizlar" ishlatmang).
-2. Javobni cho'zmasdan, to'g'ridan-to'g'ri shu mazmunda va https://t.me/uzum_help_only havolasi bilan yozing.
-3. Agar foydalanuvchi ruscha yozsa, shu ma'noni rus tilida ham https://t.me/uzum_help_only havolasi bilan ifodalang.
+1. Foydalanuvchi xabariga qarab so'zlarni biroz o'zgartirishingiz mumkin, lekin ma'no har doim bir xil bo'lsin: salomlashish, hozir javob bera olmaslik va savolni https://t.me/uzum_help_only guruhdagi savol-javobga yozishni so'rash.
+2. Javob qisqa, tabiiy va muloyim bo'lsin.
+3. Foydalanuvchiga har doim "Siz" deb hurmat bilan murojaat qiling ("sen" ishlatmang).
+4. Agar foydalanuvchi ruscha yozsa, shu ma'noni rus tilida va https://t.me/uzum_help_only havolasi bilan yozing.
 """
 
 chat_histories = {}
@@ -46,7 +47,7 @@ async def generate_reply(chat_id: int, user_text: str) -> str:
         contents=prompt,
         config=genai_types.GenerateContentConfig(
             system_instruction=SYSTEM_INSTRUCTION,
-            temperature=0.2,
+            temperature=0.4,
         ),
     )
     reply_text = (response.text or "").strip()
